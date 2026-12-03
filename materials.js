@@ -79,3 +79,22 @@ export const matGrey = new THREE.MeshStandardMaterial({ color: 0xd3d3d3 });
 export const matYellow  = new THREE.MeshStandardMaterial({ color: 0xffff00 });
 export const matWhite = new THREE.MeshStandardMaterial({ color: 0xffffff }); 
 export const matBlack = new THREE.MeshStandardMaterial({ color: 0x000000 }); 
+
+//Robot texturing
+const rockTexture = loader.load('textures/robot/rock.jpg');
+rockTexture.colorSpace = THREE.SRGBColorSpace;
+
+export const rock = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    map: rockTexture,
+    roughness: 1.0
+});
+
+export const shiny = new THREE.MeshPhysicalMaterial({
+  color: 0xaaaaaa,
+  roughness: 0.22,          
+  metalness: 0.05,         
+  clearcoat: 0.35,           
+  clearcoatRoughness: 0.12,
+  envMapIntensity: 1.2,
+});
