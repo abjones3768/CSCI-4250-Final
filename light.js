@@ -36,7 +36,7 @@ export function buildLight()
     // Light
     var spotlight = new THREE.SpotLight(
         0xfffff0, //color: The color of the light (e.g., 0xffffff)
-        3, //intensity: Brightness of the light.
+        4.5, //intensity: Brightness of the light.
         0, //distance: Maximum range of the light (default is 0 for unlimited).
         Math.PI / 2.5, //angle: Maximum angle of light dispersion, capped at Math.PI / 2 (90 degrees).
         1, //penumbra: Percent of the spotlight cone that is attenuated/softened at the edges, ranging from 0 to 1.

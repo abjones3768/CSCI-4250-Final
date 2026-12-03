@@ -114,6 +114,13 @@ export function createDrinkingBird() {
   drinkBird.receiveShadow = true;
   drinkBird.position.y = 0.05; // Move bird up a little
   
+  drinkBird.traverse((child) => {
+  if (child.isMesh) {
+      child.castShadow = true;
+      child.receiveShadow = true;
+  }
+  });
+
   return drinkBird;
 }
 
@@ -182,6 +189,14 @@ export function createSaucer(){
   saucer.receiveShadow = true;
   saucer.position.y = 0.01;
   saucer.position.z = 0.85;
+
+  saucer.traverse((child) => {
+    if (child.isMesh) {
+        child.castShadow = true;
+        child.receiveShadow = true;
+    }
+  });
+
   return saucer;
 }
 
@@ -322,5 +337,12 @@ export function createCup(){
     cup.position.y = 0.025; // Move trash can up a little
     cup.position.z = 0.65;
     
+    cup.traverse((child) => {
+      if (child.isMesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+      }
+    });
+
     return cup;
 }

@@ -1,3 +1,5 @@
+// AI Statement: I completed this assignment without using generative AI tools.
+
 /* ---------------- Imports ---------------- */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -15,6 +17,8 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
+renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.needsUpdate = true; // Renders shadows once on load
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x87ceeb);
 const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
@@ -28,10 +32,7 @@ var light = new THREE.DirectionalLight(0xffffff, 1);
 light.position.set(20, 20, 20);
 light.target.position.set(0, 0, 0);
 scene.add(light);
-const ground = new THREE.Mesh(
-  new THREE.PlaneGeometry(40, 40),
-  new THREE.MeshStandardMaterial({ color: 0xd9dde2 })
-);
+const ground = ENV.buildFloor();
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
@@ -52,6 +53,7 @@ function animate() {
   requestAnimationFrame(animate);
   if(isDrinking){
     BIRD.moveBird.rotation.x = Math.abs(Math.sin(Date.now()*0.003)*(Math.PI/2));
+    renderer.shadowMap.needsUpdate = true;
   }
   controls.update();
   

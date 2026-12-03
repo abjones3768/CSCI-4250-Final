@@ -4,6 +4,14 @@ import * as THREE from 'three';
 import * as HELPERS from './helpers.js';
 import * as MATERIALS from "./materials.js";
 
+export function buildFloor()
+{
+    return new THREE.Mesh(
+        new THREE.PlaneGeometry(40, 40),
+        MATERIALS.floor
+    );
+}
+
 export function buildRoom()
 {
     const room = new THREE.Group();

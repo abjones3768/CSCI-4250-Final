@@ -7,7 +7,7 @@ import * as MATERIALS from "./materials.js";
 export function buildBelt()
 {
     const beltGeom = new THREE.BoxGeometry(2, 0.2, 1.9);
-    const belt = new THREE.Mesh(beltGeom, MATERIALS.black)
+    const belt = new THREE.Mesh(beltGeom, MATERIALS.belt)
     belt.position.set(0, 2, -.25)
 
     const beltSideGeom = new THREE.BoxGeometry(2, 0.4, 0.4);
@@ -40,7 +40,7 @@ export function buildBelt()
 export function buildCornerBelt()
 {
     const beltGeom = new THREE.BoxGeometry(2, 0.2, 2);
-    const belt = new THREE.Mesh(beltGeom, MATERIALS.black)
+    const belt = new THREE.Mesh(beltGeom, MATERIALS.belt)
     belt.position.set(0, 2, -.25)
 
     const beltSideGeom = new THREE.BoxGeometry(2, 0.4, 0.4);
