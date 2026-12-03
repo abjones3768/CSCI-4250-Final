@@ -143,15 +143,15 @@ export function buildRobot()
 export function buildPainted()
 {
     var head = new THREE.BoxGeometry(0.25, 0.25, 0.25)
-    var headMesh = new THREE.Mesh(head, MATERIALS.matRed)
+    var headMesh = new THREE.Mesh(head, MATERIALS.painted)
 
     var neck = new THREE.BoxGeometry(0.1, 0.25, 0.1)
-    var neckMesh = new THREE.Mesh(neck, MATERIALS.matRed);
+    var neckMesh = new THREE.Mesh(neck, MATERIALS.painted);
 
     var arm1 = new THREE.BoxGeometry(0.25, 0.0625, 0.0625);
     var arm2 = new THREE.BoxGeometry(0.0625, 0.25, 0.0625);
-    var armMesh = new THREE.Mesh(arm1, MATERIALS.matRed);
-    var forearm = new THREE.Mesh(arm2, MATERIALS.matRed)
+    var armMesh = new THREE.Mesh(arm1, MATERIALS.painted);
+    var forearm = new THREE.Mesh(arm2, MATERIALS.painted)
     forearm.position.set(0.1, -0.15, 0)
     armMesh.add(forearm);
 
@@ -159,11 +159,11 @@ export function buildPainted()
     armMesh2.rotation.set(0, Math.PI, 0);
 
     var body = new THREE.BoxGeometry(0.25, 0.25, 0.25)
-    var bodyMesh = new THREE.Mesh(body, MATERIALS.matRed);
+    var bodyMesh = new THREE.Mesh(body, MATERIALS.painted);
 
     var leg = new THREE.BoxGeometry(0.0625, 0.25, 0.0625);
-    var legMesh1 = new THREE.Mesh(leg, MATERIALS.matRed)
-    var legMesh2 = new THREE.Mesh(leg, MATERIALS.matRed)
+    var legMesh1 = new THREE.Mesh(leg, MATERIALS.painted)
+    var legMesh2 = new THREE.Mesh(leg, MATERIALS.painted)
 
     headMesh.position.set(0, 0.35, 0);
     bodyMesh.add(headMesh);
@@ -178,6 +178,18 @@ export function buildPainted()
     legMesh1.position.set(-0.05, -0.25, 0)
     legMesh2.position.set(0.05, -0.25, 0)
     bodyMesh.add(legMesh1, legMesh2);
+
+    var eye = new THREE.BoxGeometry(0.0625, 0.0625, 0.00125)
+    var eyeMesh = new THREE.Mesh(eye, MATERIALS.matWhite)
+    var eyeMesh2 = eyeMesh.clone();
+    eyeMesh.position.set(-0.1, 0.35, 0.13);
+    eyeMesh2.position.set(0.1, 0.35, 0.13);
+    bodyMesh.add(eyeMesh, eyeMesh2)
+
+    var mouth = new THREE.BoxGeometry(0.2, 0.06, 0.00125)
+    var mouthMesh = new THREE.Mesh(mouth, MATERIALS.matWhite)
+    mouthMesh.position.set(0, 0.25, 0.13);
+    bodyMesh.add(mouthMesh)
 
     return bodyMesh
 }

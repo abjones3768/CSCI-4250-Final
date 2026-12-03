@@ -99,7 +99,7 @@ var robotUp = false;
 var paintedMoving = false;
 var start = true;
 
-var speed = 0.25
+var speed = 2
 
 function animateRobot()
 {

@@ -84,6 +84,9 @@ export const matBlack = new THREE.MeshStandardMaterial({ color: 0x000000 });
 const rockTexture = loader.load('textures/robot/rock.jpg');
 rockTexture.colorSpace = THREE.SRGBColorSpace;
 
+const paintedTexture = loader.load('textures/robot/painted.jpg');
+paintedTexture.colorSpace = THREE.SRGBColorSpace;
+
 export const rock = new THREE.MeshStandardMaterial({
     color: 0xffffff,
     map: rockTexture,
@@ -97,4 +100,10 @@ export const shiny = new THREE.MeshPhysicalMaterial({
   clearcoat: 0.35,           
   clearcoatRoughness: 0.12,
   envMapIntensity: 1.2,
+});
+
+export const painted = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    map: paintedTexture,
+    roughness: 1.0
 });
