@@ -2,7 +2,7 @@
 
 /* ---------------- Imports ---------------- */
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { MapControls } from 'three/addons/controls/MapControls.js';
 import * as DESK from './desk.js';
 import * as PC from './pc.js';
 import * as ENV from './environment.js';
@@ -24,9 +24,14 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x87ceeb);
 const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
 camera.position.set(16, 32, 16);
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 0.55, 0);
+const controls = new MapControls(camera, renderer.domElement);
 controls.enableDamping = true;
+controls.dampingFactor = 0.5;
+controls.panSpeed = 0.6;
+controls.rotateSpeed = 0.5;
+controls.zoomSpeed = 0.8;
+controls.target.set(0, 0.55, 0);
+controls.screenSpacePanning = true; 
 
 /* ---------------- Lights & Ground ---------------- */
 var light = new THREE.DirectionalLight(0xffffff, 1);
