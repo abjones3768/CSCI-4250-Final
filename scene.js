@@ -11,6 +11,8 @@ import * as MACHINE from './machineBase.js';
 import * as BELTS from './belts.js';
 import * as BIRD from './bird.js';
 import * as ROBOT from './robot.js';
+import * as LAMP from './lamp.js';
+import * as CRADLE from './cradle.js';
 
 /* ---------------- Scene, Renderer, Camera Init ---------------- */
 const canvas = document.getElementById('c');
@@ -274,18 +276,18 @@ desk.rotation.set(0, Math.PI, 0)
 scene.add(desk)
 
 const bird = BIRD.createDrinkingBird();
-bird.position.set(-9, 2.1, -7);
+bird.position.set(-9, 2.1, -6.5);
 bird.scale.set(0.25, 0.25, 0.25)
 bird.rotation.set(0, Math.PI, 0);
 scene.add(bird)
 
 const saucer = BIRD.createSaucer();
-saucer.position.set(-9, 2.1, -7);
+saucer.position.set(-9, 2.1, -6.5);
 saucer.scale.set(0.25, 0.25, 0.25)
 scene.add(saucer)
 
 const cup = BIRD.createCup();
-cup.position.set(-9, 2.1, -7.125);
+cup.position.set(-9, 2.1, -6.625);
 cup.scale.set(0.25, 0.25, 0.25)
 scene.add(cup);
 
@@ -299,6 +301,17 @@ const room = ENV.buildRoom();
 room.position.set(0, 8, 0);
 room.scale.set(8.75, 4, 8.75);
 scene.add(room)
+
+const lamp = LAMP.createLamp();
+lamp.position.set(-10.5, 2.05, -6.5);
+lamp.scale.set(0.25, 0.25, 0.25)
+scene.add(lamp)
+
+const cradle = CRADLE.createCradle();
+cradle.rotation.set(0, Math.PI / 2, 0)
+cradle.position.set(-9.75, 2.05, -6.5);
+cradle.scale.set(0.25, 0.25, 0.25)
+scene.add(cradle);
 
 const light1 = LIGHT.buildLight();
 light1.position.set(-8, 12, 8);
